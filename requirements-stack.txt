@@ -1,0 +1,16 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.20,<1
+pydantic>=2.10,<3
+SQLAlchemy>=2.0,<2.1
+psycopg[binary]>=3.2,<4
+celery[redis]>=5.5,<6
+redis>=5,<7
+openslide-python==1.4.7
+openslide-bin==4.0.1.2
+pillow==13.0.0
+numpy==2.6.0
+psutil==7.2.2
+transformers==4.57.6
+onnxruntime==1.32.0
+modal==1.7.1

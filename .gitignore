@@ -1,0 +1,62 @@
+# Environment files and local credentials, including nested frontend configs
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.modal/
+.modal.toml
+.modal.toml.*
+.modal-secrets*
+.modal_secrets*
+MODAL_TOKEN_ID*
+MODAL_TOKEN_SECRET*
+modal.env*
+modal.toml
+modal-token*
+modal_token*
+modal-secret*
+modal_secret*
+secrets/
+secrets.toml
+.aws/
+*.pem
+*.key
+
+# Local tools, dependencies and build products
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.codex/
+node_modules/
+dist/
+*.log
+
+# Model cache, exports and external weights
+.cache/
+/artifacts/models/
+*.onnx
+*.onnx.data*
+*.safetensors
+*.pt
+*.pth
+
+# Slide inputs and per-case output. Keep curated screenshots in docs/screenshots.
+/data/uploads/
+/data/samples/
+*.svs
+/outputs/baseline/
+
+# Terraform state, plans and local inputs. Commit .terraform.lock.hcl.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash*.log
+
+# Raw deployment evidence contains account and cluster identifiers
+/outputs/eks/
