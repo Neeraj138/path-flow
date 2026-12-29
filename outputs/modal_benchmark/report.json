@@ -1,0 +1,294 @@
+{
+  "l4_usd_per_s": 0.000206,
+  "tiles": 64,
+  "cpu_embedding_s": 18.21255582699996,
+  "cpu_score": 0.6557510548699317,
+  "first": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_inference_s": 0.8947051620483398,
+    "peak_vram_gb": 0.82061312,
+    "ms_per_tile_gpu": 13.97976815700531,
+    "instance": "01839b099cd54ebc8b6191f436aafac3",
+    "call": 1,
+    "model_load_s": 18.302540002,
+    "server_s": 1.1744629810000013,
+    "png_s": 0.2053919499994663,
+    "rpc_s": 72.00505322800018,
+    "upload_bytes": 5461278,
+    "batch": 32,
+    "end_to_end_s": 72.21059103199968,
+    "risk_score": 0.6559785643956016,
+    "ms_per_tile_e2e": 1128.290484874995,
+    "parity": {
+      "max_abs_error": 0.007199466228485107,
+      "mean_abs_error": 0.00040926970774528976,
+      "min_cosine": 0.9999937536534479,
+      "risk_abs_diff": 0.00022750952566996663
+    }
+  },
+  "runs": [
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.16721926498413087,
+      "peak_vram_gb": 0.718180352,
+      "ms_per_tile_gpu": 2.6128010153770447,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 2,
+      "model_load_s": 18.302540002,
+      "server_s": 0.37767452599999984,
+      "png_s": 0.17817668899988348,
+      "rpc_s": 2.684844279000572,
+      "upload_bytes": 5461278,
+      "batch": 16,
+      "end_to_end_s": 2.86311791099979,
+      "risk_score": 0.6559669343336199,
+      "ms_per_tile_e2e": 44.73621735937172,
+      "parity": {
+        "max_abs_error": 0.006711184978485107,
+        "mean_abs_error": 0.0004174447246620347,
+        "min_cosine": 0.9999932785389268,
+        "risk_abs_diff": 0.00021587946368817335
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.1843038101196289,
+      "peak_vram_gb": 0.82061312,
+      "ms_per_tile_gpu": 2.8797470331192017,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 3,
+      "model_load_s": 18.302540002,
+      "server_s": 0.39303211899999724,
+      "png_s": 0.17738328900031775,
+      "rpc_s": 3.855855103000067,
+      "upload_bytes": 5461278,
+      "batch": 32,
+      "end_to_end_s": 4.033337427999868,
+      "risk_score": 0.6559785643956016,
+      "ms_per_tile_e2e": 63.02089731249794,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.2134265899658203,
+      "peak_vram_gb": 0.998084608,
+      "ms_per_tile_gpu": 3.3347904682159424,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 4,
+      "model_load_s": 18.302540002,
+      "server_s": 0.4408691530000013,
+      "png_s": 0.1790484760003892,
+      "rpc_s": 2.584941613999945,
+      "upload_bytes": 5461278,
+      "batch": 64,
+      "end_to_end_s": 2.7640750999999,
+      "risk_score": 0.6559785643956016,
+      "ms_per_tile_e2e": 43.18867343749844,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.16620934295654297,
+      "peak_vram_gb": 0.71739392,
+      "ms_per_tile_gpu": 2.597020983695984,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 5,
+      "model_load_s": 18.302540002,
+      "server_s": 0.3812772969999969,
+      "png_s": 0.1824706020006488,
+      "rpc_s": 2.6798644379996404,
+      "upload_bytes": 5461278,
+      "batch": 16,
+      "end_to_end_s": 2.8624491640002816,
+      "risk_score": 0.6559669343336199,
+      "ms_per_tile_e2e": 44.7257681875044,
+      "parity": {
+        "max_abs_error": 0.006711184978485107,
+        "mean_abs_error": 0.0004174447246620347,
+        "min_cosine": 0.9999932785389268,
+        "risk_abs_diff": 0.00021587946368817335
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.18216431427001953,
+      "peak_vram_gb": 0.82061312,
+      "ms_per_tile_gpu": 2.846317410469055,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 6,
+      "model_load_s": 18.302540002,
+      "server_s": 0.3883671030000002,
+      "png_s": 0.17999584399967716,
+      "rpc_s": 2.576459808000436,
+      "upload_bytes": 5461278,
+      "batch": 32,
+      "end_to_end_s": 2.7565478559999974,
+      "risk_score": 0.6559785643956016,
+      "ms_per_tile_e2e": 43.07106024999996,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.19971372985839844,
+      "peak_vram_gb": 0.99887104,
+      "ms_per_tile_gpu": 3.1205270290374756,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 7,
+      "model_load_s": 18.302540002,
+      "server_s": 0.4134987310000042,
+      "png_s": 0.178226070999699,
+      "rpc_s": 2.750479311000163,
+      "upload_bytes": 5461278,
+      "batch": 64,
+      "end_to_end_s": 2.9288945669995883,
+      "risk_score": 0.6559785643956016,
+      "ms_per_tile_e2e": 45.76397760936857,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.1693578567504883,
+      "peak_vram_gb": 0.71739392,
+      "ms_per_tile_gpu": 2.64621651172638,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 8,
+      "model_load_s": 18.302540002,
+      "server_s": 0.39280620299999924,
+      "png_s": 0.17980719000024692,
+      "rpc_s": 2.679777364999609,
+      "upload_bytes": 5461278,
+      "batch": 16,
+      "end_to_end_s": 2.859677751000163,
+      "risk_score": 0.6559669343336199,
+      "ms_per_tile_e2e": 44.682464859377546,
+      "parity": {
+        "max_abs_error": 0.006711184978485107,
+        "mean_abs_error": 0.0004174447246620347,
+        "min_cosine": 0.9999932785389268,
+        "risk_abs_diff": 0.00021587946368817335
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.1856679000854492,
+      "peak_vram_gb": 0.82061312,
+      "ms_per_tile_gpu": 2.9010609388351436,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 9,
+      "model_load_s": 18.302540002,
+      "server_s": 0.39574668099999855,
+      "png_s": 0.178565879999951,
+      "rpc_s": 2.740006354999423,
+      "upload_bytes": 5461278,
+      "batch": 32,
+      "end_to_end_s": 2.9186841350001487,
+      "risk_score": 0.6559785643956016,
+      "ms_per_tile_e2e": 45.60443960937732,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    },
+    {
+      "gpu_name": "NVIDIA L4",
+      "gpu_inference_s": 0.1988633270263672,
+      "peak_vram_gb": 0.99887104,
+      "ms_per_tile_gpu": 3.1072394847869873,
+      "instance": "01839b099cd54ebc8b6191f436aafac3",
+      "call": 10,
+      "model_load_s": 18.302540002,
+      "server_s": 0.42130888799999866,
+      "png_s": 0.17825848299980862,
+      "rpc_s": 3.9932111930002065,
+      "upload_bytes": 5461278,
+      "batch": 64,
+      "end_to_end_s": 4.171558473000005,
+      "risk_score": 0.6559785643956016,
+      "ms_per_tile_e2e": 65.18060114062507,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    }
+  ],
+  "summary": [
+    {
+      "ms_per_tile_gpu": 2.6128010153770447,
+      "ms_per_tile_e2e": 44.7257681875044,
+      "rpc_s": 2.6798644379996404,
+      "server_s": 0.3812772969999969,
+      "png_s": 0.17980719000024692,
+      "batch": 16,
+      "gpu_s_5000": 13.064005076885223,
+      "e2e_s_5000": 223.628840937522,
+      "gpu_usd_5000": 0.002691185045838356,
+      "peak_vram_gb": 0.718180352,
+      "parity": {
+        "max_abs_error": 0.006711184978485107,
+        "mean_abs_error": 0.0004174447246620347,
+        "min_cosine": 0.9999932785389268,
+        "risk_abs_diff": 0.00021587946368817335
+      }
+    },
+    {
+      "ms_per_tile_gpu": 2.8797470331192017,
+      "ms_per_tile_e2e": 45.60443960937732,
+      "rpc_s": 2.740006354999423,
+      "server_s": 0.39303211899999724,
+      "png_s": 0.178565879999951,
+      "batch": 32,
+      "gpu_s_5000": 14.398735165596008,
+      "e2e_s_5000": 228.02219804688661,
+      "gpu_usd_5000": 0.002966139444112778,
+      "peak_vram_gb": 0.82061312,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    },
+    {
+      "ms_per_tile_gpu": 3.1205270290374756,
+      "ms_per_tile_e2e": 45.76397760936857,
+      "rpc_s": 2.750479311000163,
+      "server_s": 0.42130888799999866,
+      "png_s": 0.17825848299980862,
+      "batch": 64,
+      "gpu_s_5000": 15.602635145187378,
+      "e2e_s_5000": 228.81988804684283,
+      "gpu_usd_5000": 0.0032141428399086,
+      "peak_vram_gb": 0.99887104,
+      "parity": {
+        "max_abs_error": 0.007199466228485107,
+        "mean_abs_error": 0.00040926970774528976,
+        "min_cosine": 0.9999937536534479,
+        "risk_abs_diff": 0.00022750952566996663
+      }
+    }
+  ]
+}
