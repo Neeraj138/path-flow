@@ -1,0 +1,85 @@
+x-env: &env
+  DATABASE_URL: postgresql+psycopg://pathflow:pathflow@postgres/pathflow
+  REDIS_URL: redis://redis:6379/0
+
+x-service: &service
+  image: pathflow-backend:4c
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pathflow
+      POSTGRES_USER: pathflow
+      POSTGRES_PASSWORD: pathflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pathflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - broker:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    <<: *service
+    environment:
+      <<: *env
+      PATHFLOW_DEV_MODE: "${PATHFLOW_DEV_MODE:-false}"
+      PATHFLOW_DEFAULT_BACKEND: "${PATHFLOW_DEFAULT_BACKEND:-onnx_cpu}"
+    command: uvicorn pathflow.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data:ro,z
+      - ./data/uploads:/data/uploads:rw,z
+  worker:
+    pull_policy: never
+    <<: *service
+    environment:
+      <<: *env
+      MODAL_TOKEN_ID: ${MODAL_TOKEN_ID:-}
+      MODAL_TOKEN_SECRET: ${MODAL_TOKEN_SECRET:-}
+    command: celery -A pathflow.worker:app worker --concurrency=1 --loglevel=INFO
+    volumes:
+      - ./data:/data:ro,z
+      - ./.cache:/app/.cache:ro,z
+      - ./artifacts/models:/app/artifacts/models:ro,z
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on: [api]
+    volumes:
+      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro,z
+      - metrics:/prometheus
+  grafana:
+    image: grafana/grafana:12.1.1
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [prometheus]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/pathflow/dashboards/operations.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./deploy/observability/provisioning:/etc/grafana/provisioning:ro,z
+      - ./deploy/observability/dashboards:/etc/pathflow/dashboards:ro,z
+volumes:
+  metrics:
+  pgdata:
+  broker:
