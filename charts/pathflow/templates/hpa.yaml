@@ -1,0 +1,19 @@
+{{- $name := printf "%s-worker-cpu" (include "pathflow.name" .) }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $name }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $name }}
+  minReplicas: {{ .Values.cpuWorker.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.cpuWorker.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.cpuWorker.autoscaling.targetCPU }}

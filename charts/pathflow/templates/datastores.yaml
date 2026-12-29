@@ -1,0 +1,92 @@
+{{- if .Values.datastores.enabled }}
+{{- $postgres := printf "%s-postgres" (include "pathflow.name" .) }}
+{{- $redis := printf "%s-redis" (include "pathflow.name" .) }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $postgres }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: {{ $postgres }}}
+  template:
+    metadata:
+      labels: {app: {{ $postgres }}}
+    spec:
+      containers:
+        - name: postgres
+          image: {{ .Values.datastores.postgresImage | quote }}
+          env:
+            - {name: POSTGRES_DB, value: pathflow}
+            - {name: POSTGRES_USER, value: pathflow}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.connections.secretName }}
+                  key: {{ .Values.datastores.passwordKey }}
+          ports:
+            - {name: postgres, containerPort: 5432}
+          readinessProbe:
+            exec: {command: [pg_isready, -U, pathflow, -h, 127.0.0.1]}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+      volumes:
+        - name: data
+          emptyDir: {sizeLimit: 2Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $postgres }}
+spec:
+  type: ClusterIP
+  selector: {app: {{ $postgres }}}
+  ports:
+    - {name: postgres, port: 5432, targetPort: postgres}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $redis }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: {{ $redis }}}
+  template:
+    metadata:
+      labels: {app: {{ $redis }}}
+    spec:
+      containers:
+        - name: redis
+          image: {{ .Values.datastores.redisImage | quote }}
+          command: [redis-server, --appendonly, "yes"]
+          ports:
+            - {name: redis, containerPort: 6379}
+          readinessProbe:
+            exec: {command: [redis-cli, ping]}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          emptyDir: {sizeLimit: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $redis }}
+spec:
+  type: ClusterIP
+  selector: {app: {{ $redis }}}
+  ports:
+    - {name: redis, port: 6379, targetPort: redis}
+{{- end }}

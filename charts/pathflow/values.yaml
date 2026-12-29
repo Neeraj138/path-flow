@@ -1,0 +1,69 @@
+backendImage: pathflow-backend:0.6.0
+frontendImage: pathflow-frontend:0.6.0
+devMode: false
+defaultBackend: onnx_cpu
+# Existing Secret keys containing managed service URLs
+connections:
+  secretName: pathflow-connections
+  postgresKey: DATABASE_URL
+  redisKey: REDIS_URL
+  modalSecretName: ""
+# Shared existing volumes. Models contain .cache/ and artifacts/models/.
+storage:
+  slidesClaim: pathflow-slides
+  modelsClaim: pathflow-models
+  # Set fileSystemId to create both claims on Amazon EFS (needs the EFS CSI driver).
+  efs:
+    fileSystemId: ""
+    slidesSize: 20Gi
+    modelsSize: 10Gi
+api:
+  replicas: 1
+  resources:
+    requests: {cpu: 200m, memory: 256Mi}
+    limits: {cpu: "2", memory: 2Gi}
+frontend:
+  replicas: 1
+  resources:
+    requests: {cpu: 50m, memory: 32Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+cpuWorker:
+  resources:
+    requests: {cpu: "1", memory: 3Gi}
+    limits: {cpu: "4", memory: 8Gi}
+  autoscaling:
+    minReplicas: 1
+    maxReplicas: 4
+    targetCPU: 75
+gpuWorker:
+  enabled: false
+  image: pathflow-worker-cuda:0.6.0
+  nodeSelector:
+    nvidia.com/gpu.present: "true"
+  tolerations:
+    - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+  resources:
+    requests: {cpu: "1", memory: 4Gi, nvidia.com/gpu: 1}
+    limits: {cpu: "4", memory: 12Gi, nvidia.com/gpu: 1}
+ingress:
+  enabled: false
+  className: nginx
+  host: pathflow.example.org
+  tls: []
+# Disposable PostgreSQL and Redis inside the cluster. Data lives in emptyDir volumes
+# and is lost with the pod. Leave off and use managed services for anything durable.
+datastores:
+  enabled: false
+  postgresImage: postgres:16-alpine
+  redisImage: redis:7-alpine
+  # Key in connections.secretName holding the password used in DATABASE_URL
+  passwordKey: POSTGRES_PASSWORD
+# One-off job that copies model weights and samples from S3 to the shared volumes and
+# verifies their SHA-256 sums. CPU workers wait for it to finish.
+seed:
+  enabled: false
+  image: public.ecr.aws/aws-cli/aws-cli:2.44.9
+  bucket: ""
+  region: ""
+  # Needs read access to the bucket, for example through EKS Pod Identity
+  serviceAccount: pathflow-seed

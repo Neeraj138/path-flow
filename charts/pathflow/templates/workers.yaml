@@ -1,0 +1,61 @@
+{{- range $kind := list "cpu" "gpu" }}
+{{- $gpu := eq $kind "gpu" }}
+{{- if or (not $gpu) $.Values.gpuWorker.enabled }}
+{{- $name := printf "%s-worker-%s" (include "pathflow.name" $) $kind }}
+{{- $worker := ternary $.Values.gpuWorker $.Values.cpuWorker $gpu }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+spec:
+  selector:
+    matchLabels: {app: {{ $name }}}
+  template:
+    metadata:
+      labels: {app: {{ $name }}}
+    spec:
+      terminationGracePeriodSeconds: 1800
+      {{- if $gpu }}
+      nodeSelector:
+        {{- toYaml $worker.nodeSelector | nindent 8 }}
+      tolerations:
+        {{- toYaml $worker.tolerations | nindent 8 }}
+      {{- end }}
+      {{- if $.Values.seed.enabled }}
+      initContainers:
+        - name: wait-for-artifacts
+          image: {{ ternary $.Values.gpuWorker.image $.Values.backendImage $gpu | quote }}
+          command: [sh, -c, "until [ -f /models/.seed-complete ]; do echo waiting for artifacts; sleep 5; done"]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+      {{- end }}
+      containers:
+        - name: worker-{{ $kind }}
+          image: {{ ternary $.Values.gpuWorker.image $.Values.backendImage $gpu | quote }}
+          command: [celery, -A, pathflow.worker:app, worker, --concurrency=1, --loglevel=INFO, -Q, {{ ternary "gpu" "celery" $gpu }}]
+          env:
+            {{- include "pathflow.connections" $ | nindent 12 }}
+          {{- if $.Values.connections.modalSecretName }}
+          envFrom:
+            - secretRef:
+                name: {{ $.Values.connections.modalSecretName }}
+          {{- end }}
+          resources:
+            {{- toYaml $worker.resources | nindent 12 }}
+          volumeMounts:
+            - {name: slides, mountPath: /data, readOnly: true}
+            - {name: models, mountPath: /app/.cache, subPath: .cache, readOnly: true}
+            - {name: models, mountPath: /app/artifacts/models, subPath: artifacts/models, readOnly: true}
+      volumes:
+        - name: slides
+          persistentVolumeClaim:
+            claimName: {{ $.Values.storage.slidesClaim }}
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ $.Values.storage.modelsClaim }}
+{{- end }}
+{{- end }}

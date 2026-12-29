@@ -1,0 +1,18 @@
+# Overlay for the temporary EKS environment in infra/aws-eks (two t3.large nodes).
+# scripts/eks_deploy.sh supplies the images, EFS ID, bucket and region from Terraform.
+# Clinical Mode and every Service type are inherited: devMode false, ClusterIP only.
+datastores:
+  enabled: true
+  # Same images as Compose, from the ECR Public mirror to avoid Docker Hub pull limits
+  postgresImage: public.ecr.aws/docker/library/postgres:16-alpine
+  redisImage: public.ecr.aws/docker/library/redis:7-alpine
+seed:
+  enabled: true
+cpuWorker:
+  # One worker fits per node: a t3.large offers about 1.9 CPU and 7 GiB to pods.
+  resources:
+    requests: {cpu: "1", memory: 3Gi}
+    limits: {cpu: "2", memory: 5Gi}
+  autoscaling:
+    minReplicas: 1
+    maxReplicas: 2

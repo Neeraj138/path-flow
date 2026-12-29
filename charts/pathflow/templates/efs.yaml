@@ -1,0 +1,29 @@
+{{- with .Values.storage.efs }}
+{{- if .fileSystemId }}
+{{- $class := printf "%s-efs" (include "pathflow.name" $) }}
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: {{ $class }}
+provisioner: efs.csi.aws.com
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+mountOptions: [tls]
+parameters:
+  provisioningMode: efs-ap
+  fileSystemId: {{ .fileSystemId | quote }}
+  directoryPerms: "700"
+{{- range $claim, $size := dict $.Values.storage.slidesClaim .slidesSize $.Values.storage.modelsClaim .modelsSize }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $claim }}
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: {{ $class }}
+  resources:
+    requests: {storage: {{ $size }}}
+{{- end }}
+{{- end }}
+{{- end }}

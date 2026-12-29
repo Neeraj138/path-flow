@@ -1,0 +1,56 @@
+{{- if .Values.seed.enabled }}
+{{- $name := printf "%s-seed" (include "pathflow.name" .) }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.seed.serviceAccount }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  # Jobs are immutable, so each release revision gets its own.
+  name: {{ $name }}-{{ .Release.Revision }}
+spec:
+  backoffLimit: 4
+  activeDeadlineSeconds: 1200
+  template:
+    metadata:
+      labels: {app: {{ $name }}}
+    spec:
+      serviceAccountName: {{ .Values.seed.serviceAccount }}
+      restartPolicy: Never
+      containers:
+        - name: seed
+          image: {{ .Values.seed.image | quote }}
+          env:
+            - {name: AWS_REGION, value: {{ required "seed.region is required" .Values.seed.region | quote }}}
+            - {name: SOURCE, value: {{ printf "s3://%s/seed" (required "seed.bucket is required" .Values.seed.bucket) | quote }}}
+          command: [bash, -euc]
+          args:
+            - |
+              marker=/seed/models/.seed-complete
+              aws s3 cp --no-progress "$SOURCE/SHA256SUMS" /tmp/SHA256SUMS
+              if [ -f "$marker" ] && [ "$(cat "$marker")" = "$(cat /tmp/SHA256SUMS)" ]; then
+                echo "artifacts already seeded"
+                exit 0
+              fi
+              rm -f "$marker"
+              aws s3 cp --recursive --no-progress "$SOURCE/models/" /seed/models/
+              aws s3 cp --recursive --no-progress "$SOURCE/slides/" /seed/slides/
+              cd /seed
+              sha256sum --check --strict /tmp/SHA256SUMS
+              cp /tmp/SHA256SUMS "$marker"
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          volumeMounts:
+            - {name: slides, mountPath: /seed/slides}
+            - {name: models, mountPath: /seed/models}
+      volumes:
+        - name: slides
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.slidesClaim }}
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.modelsClaim }}
+{{- end }}
