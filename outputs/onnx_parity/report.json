@@ -1,0 +1,60 @@
+{
+  "max_abs_limit": 0.001,
+  "min_cosine_limit": 0.9999,
+  "runs": [
+    {
+      "backend": "local_cpu",
+      "batch": 1,
+      "model_load_s": 2.0620495659995868,
+      "embedding_s": 20.58299718299986,
+      "ms_per_tile": 321.60933098437283,
+      "peak_rss_gb": 1.631473664,
+      "risk_score": 0.6557510548699317
+    },
+    {
+      "backend": "onnx_cpu",
+      "batch": 1,
+      "model_load_s": 3.86513956699946,
+      "embedding_s": 17.34819474899996,
+      "ms_per_tile": 271.06554295312435,
+      "peak_rss_gb": 2.191945728,
+      "risk_score": 0.6557513354414845
+    },
+    {
+      "backend": "local_cpu",
+      "batch": 4,
+      "model_load_s": 2.082344581000143,
+      "embedding_s": 18.92857804399955,
+      "ms_per_tile": 295.759031937493,
+      "peak_rss_gb": 1.681625088,
+      "risk_score": 0.6557510548699317
+    },
+    {
+      "backend": "onnx_cpu",
+      "batch": 4,
+      "model_load_s": 3.9197473069998523,
+      "embedding_s": 17.528936216999682,
+      "ms_per_tile": 273.88962839062003,
+      "peak_rss_gb": 2.352787456,
+      "risk_score": 0.6557513354414845
+    }
+  ],
+  "parity": [
+    {
+      "batch": 1,
+      "max_abs_error": 3.7401914596557617e-06,
+      "mean_abs_error": 3.144935564122764e-07,
+      "min_cosine": 0.999999999995497,
+      "risk_abs_diff": 2.805715527687269e-07,
+      "passed": true
+    },
+    {
+      "batch": 4,
+      "max_abs_error": 3.7401914596557617e-06,
+      "mean_abs_error": 3.144935564122764e-07,
+      "min_cosine": 0.999999999995497,
+      "risk_abs_diff": 2.805715527687269e-07,
+      "passed": true
+    }
+  ]
+}
