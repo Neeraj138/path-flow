@@ -57,6 +57,12 @@ flowchart LR
 
 FastAPI accepts jobs without waiting for inference. Each worker caches its CPU model and reads tissue in bounded batches. Phikon-v2 produces a 1,024-dimensional embedding per tile. The demo head pools embeddings and returns normalized attention weights alongside a slide score. A single canvas maps level-0 rectangles to the viewer.
 
+### On AWS
+
+![PathFlow on AWS: a researcher reaches the frontend through the Amazon EKS API, pods run on private nodes in a VPC, images come from Amazon ECR, and model files move from Amazon S3 to shared Amazon EFS storage](docs/diagrams/aws-architecture.png)
+
+This is the temporary environment used for the [EKS run](docs/STEP_07_AWS_EKS.md). It has no load balancer, so access is through kubectl port-forward. PostgreSQL and Redis run inside the cluster. The [diagram source](docs/diagrams/aws-architecture.excalidraw) opens in [Excalidraw](https://excalidraw.com).
+
 ## What the benchmarks changed
 
 The first laptop result of 290.5 ms per tile projected to 24.2 minutes for 5,000 tiles, motivating the queue. The controlled [CPU comparison](docs/STEP_04A_ONNX_PARITY.md) and [L4 trials](docs/STEP_04B_MODAL_GPU.md) used the same 64 tissue tiles.
